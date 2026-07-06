@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Oficial - Olimpíadas Rurais 2026</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --accent-gold: #f59e0b;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --panel-inner: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #111827, #1e293b);
+            border-bottom: 2px solid var(--accent-gold);
+            text-align: center;
+            padding: 2.5rem 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Setor de Configuração do Nome do Time */
+        .team-config-box {
+            background-color: var(--card-dark);
+            border: 1px solid #334155;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .team-config-box label {
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .team-config-box input {
+            background: var(--panel-inner);
+            border: 1px solid #475569;
+            color: white;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            min-width: 250px;
+            transition: border 0.2s;
+        }
+
+        .team-config-box input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        .dashboard-main, .dashboard-sidebar {
+            background-color: var(--card-dark);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 0.5rem;
+        }
+
+        .bracket-box {
+            background: var(--panel-inner);
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .display-team-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Badge do Estado Atual */
+        .stage-badge {
+            font-size: 1.5rem;
+            font-weight: 800;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            display: inline-block;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .status-inicio { background-color: #3b82f6; color: #fff; border: 2px solid #60a5fa; }
+        .status-avanco { background-color: #8b5cf6; color: #fff; border: 2px solid #a78bfa; }
+        .status-derrota { background-color: rgba(239, 68, 68, 0.2); color: var(--accent-red); border: 2px solid var(--accent-red); }
+        .status-campeao { background-color: rgba(245, 158, 11, 0.2); color: var(--accent-gold); border: 2px solid var(--accent-gold); animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .live-log {
+            background-color: #020617;
+            border-left: 4px solid var(--accent-gold);
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #38bdf8;
+            margin-bottom: 2rem;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-win { background-color: var(--accent-green); color: #fff; }
+        .btn-win:hover { background-color: #059669; transform: translateY(-1px); }
+
+        .btn-lose { background-color: var(--accent-red); color: #fff; }
+        .btn-lose:hover { background-color: #dc2626; transform: translateY(-1px); }
+
+        .btn-reset { background-color: #475569; color: #fff; }
+        .btn-reset:hover { background-color: #334155; }
+
+        /* Lista de Atletas */
+        .athlete-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .athlete-item {
+            background: var(--panel-inner);
+            border: 1px solid #334155;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .athlete-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .athlete-modality {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: #1e293b;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .mvp-badge {
+            color: var(--accent-gold);
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏆 OLIMPÍADAS RURAIS</h1>
+        <p>Painel de Controle de Estados e Alocação de Atletas</p>
+    </header>
+
+    <main>
+        
+        <div class="team-config-box">
+            <label for="input-nome">Nome do Time / Setor:</label>
+            <input type="text" id="input-nome" value="FALCÕES DA ROÇA" oninput="atualizarNomeTime()">
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div class="dashboard-main">
+                <h2>Progresso da Equipe</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Gerencie o avanço do time nas chaves eliminatórias através das vitórias e derrotas nas arenas.</p>
+
+                <div class="bracket-box">
+                    <div id="nome-time-titulo" class="display-team-name">EQUIPE: FALCÕES DA ROÇA</div>
+                    <div id="status-time" class="stage-badge status-inicio">FASE DE CLASSIFICAÇÃO</div>
+                </div>
+
+                <div class="live-log">
+                    <span id="log-texto">> [SISTEMA]: Equipe FALCÕES DA ROÇA pronta para a competição.</span>
+                </div>
+
+                <div class="btn-container">
+                    <button class="btn-win" onclick="computarResultado('VITORIA')">Registrar Vitória 👍</button>
+                    <button class="btn-lose" onclick="computarResultado('DERROTA')">Registrar Derrota 👎</button>
+                    <button class="btn-reset" onclick="reiniciarCampeonato()">Resetar 🔄</button>
+                </div>
+            </div>
+
+            <div class="dashboard-sidebar">
+                <h2>Atletas Escalados</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem;">Representantes oficiais do time nas modalidades de campo.</p>
+                
+                <ul class="athlete-list">
+                    <li class="athlete-item">
+                        <div>
+                            <span class="athlete-name">Zé do Trator</span><br>
+                            <span class="athlete-modality">Corrida de Trator</span>
+                        </div>
+                        <span id="mvp-ze" class="mvp-badge">⭐ DESTAQUE</span>
+                    </li>
+                    <li class="athlete-item">
+                        <div>
+                            <span class="athlete-name">Chico da Tora</span><br>
+                            <span class="athlete-modality">Arremesso de Tora</span>
+                        </div>
+                        <span id="mvp-chico" class="mvp-badge">⭐ DESTAQUE</span>
+                    </li>
+                    <li class="athlete-item">
+                        <div>
+                            <span class="athlete-name">Tião do Laço</span><br>
+                            <span class="athlete-modality">Prova do Laço</span>
+                        </div>
+                        <span id="mvp-tiao" class="mvp-badge">⭐ DESTAQUE</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Gestor Automático de Competições Rurais. Lógica Determinística Aplicada.</p>
+    </footer>
+
+    <script>
+        const fluxoOlimpiadas = {
+            'FASE_DE_CLASSIFICACAO': { 'VITORIA': 'QUARTAS_DE_FINAL', 'DERROTA': 'ELIMINADO' },
+            'QUARTAS_DE_FINAL':      { 'VITORIA': 'SEMIFINAL',         'DERROTA': 'ELIMINADO' },
+            'SEMIFINAL':             { 'VITORIA': 'GRANDE_FINAL',      'DERROTA': 'ELIMINADO' },
+            'GRANDE_FINAL':          { 'VITORIA': 'CAMPEAO_GERAL',     'DERROTA': 'VICE_CAMPEAO' },
+            'CAMPEAO_GERAL':         { 'VITORIA': 'CAMPEAO_GERAL',     'DERROTA': 'CAMPEAO_GERAL' },
+            'VICE_CAMPEAO':          { 'VITORIA': 'VICE_CAMPEAO',      'DERROTA': 'VICE_CAMPEAO' },
+            'ELIMINADO':             { 'VITORIA': 'ELIMINADO',         'DERROTA': 'ELIMINADO' }
+        };
+
+        let estadoAtual = 'FASE_DE_CLASSIFICACAO';
+
+        // Captura o nome atual do input
+        function obterNomeTime() {
+            return document.getElementById('input-nome').value.trim() || 'EQUIPE SEM NOME';
+        }
+
+        // Atualiza dinamicamente na tela sempre que alguém digita
+        function atualizarNomeTime() {
+            const nome = obterNomeTime();
+            document.getElementById('nome-time-titulo').innerText = `EQUIPE: ${nome}`;
+        }
+
+        function computarResultado(resultado) {
+            const proximoEstado = fluxoOlimpiadas[estadoAtual][resultado];
+            if (proximoEstado) {
+                estadoAtual = proximoEstado;
+                atualizarInterface(resultado);
+            }
+        }
+
+        function atualizarInterface(resultado) {
+            const badge = document.getElementById('status-time');
+            const log = document.getElementById('log-texto');
+            const nomeTime = obterNomeTime();
+            
+            badge.className = 'stage-badge';
+
+            document.getElementById('mvp-ze').style.display = 'none';
+            document.getElementById('mvp-chico').style.display = 'none';
+            document.getElementById('mvp-tiao').style.display = 'none';
+
+            if (resultado === 'VITORIA') {
+                log.innerHTML = `> [EVENTO]: <span style="color: #10b981;">VITÓRIA COMPUTADA!</span> O time <strong>${nomeTime}</strong> avançou no chaveamento oficial.`;
+            } else {
+                log.innerHTML = `> [EVENTO]: <span style="color: #ef4444;">DERROTA COMPUTADA.</span> O time <strong>${nomeTime}</strong> foi enviado para uma rota terminal.`;
+            }
+
+            switch (estadoAtual) {
+                case 'FASE_DE_CLASSIFICACAO':
+                    badge.innerText = 'FASE DE CLASSIFICAÇÃO';
+                    badge.classList.add('status-inicio');
+                    break;
+                case 'QUARTAS_DE_FINAL':
+                    badge.innerText = 'QUARTAS DE FINAL 🚜';
+                    badge.classList.add('status-avanco');
+                    document.getElementById('mvp-ze').style.display = 'block';
+                    break;
+                case 'SEMIFINAL':
+                    badge.innerText = 'SEMIFINAL 🪵';
+                    badge.classList.add('status-avanco');
+                    document.getElementById('mvp-chico').style.display = 'block';
+                    break;
+                case 'GRANDE_FINAL':
+                    badge.innerText = '🔥 GRANDE FINAL NA ARENA 🔥';
+                    badge.classList.add('status-avanco');
+                    document.getElementById('mvp-tiao').style.display = 'block';
+                    break;
+                case 'ELIMINADO':
+                    badge.innerText = 'ELIMINADO ❌';
+                    badge.classList.add('status-derrota');
+                    log.innerHTML = `> [SISTEMA]: Fim de campeonato. O time <strong>${nomeTime}</strong> foi desclassificado.`;
+                    break;
+                case 'VICE_CAMPEAO':
+                    badge.innerText = '🥈 VICE-CAMPEÃO RURAL';
+                    badge.classList.add('status-avanco');
+                    log.innerHTML = `> [SISTEMA]: Torneio encerrado. Medalha de Prata garantida para o time <strong>${nomeTime}</strong>!`;
+                    break;
+                case 'CAMPEAO_GERAL':
+                    badge.innerText = '👑 CAMPEÃO DAS OLIMPÍADAS 👑';
+                    badge.classList.add('status-campeao');
+                    log.innerHTML = `> [SUCESSO]: Incrível! O time <strong>${nomeTime}</strong> conquistou o Troféu de Ouro das Olimpíadas Rurais! ⭐`;
+                    document.getElementById('mvp-ze').style.display = 'block';
+                    document.getElementById('mvp-chico').style.display = 'block';
+                    document.getElementById('mvp-tiao').style.display = 'block';
+                    break;
+            }
+        }
+
+        function reiniciarCampeonato() {
+            estadoAtual = 'FASE_DE_CLASSIFICACAO';
+            const badge = document.getElementById('status-time');
+            badge.className = 'stage-badge status-inicio';
+            badge.innerText = 'FASE DE CLASSIFICAÇÃO';
+            document.getElementById('log-texto').innerHTML = `> [SISTEMA]: Painel reiniciado. O time <strong>${obterNomeTime()}</strong> está pronto para recomeçar.`;
+            document.getElementById('mvp-ze').style.display = 'none';
+            document.getElementById('mvp-chico').style.display = 'none';
+            document.getElementById('mvp-tiao').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
